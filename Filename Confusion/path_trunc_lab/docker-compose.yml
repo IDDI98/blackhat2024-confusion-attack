@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  apache:
+    image: httpd:2.4.59
+    container_name: path_truncation_server
+    ports:
+      - "80:80"
+    volumes:
+      - ./apache/httpd.conf:/usr/local/apache2/conf/httpd.conf
+      - ./users:/usr/local/apache2/htdocs/var/user

@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  apache:
+    build: .
+    container_name: acl_bypass_server
+    ports:
+      - "80:80"
+    volumes:
+      - ./src:/var/www/html
+      - ./apache/vhost.conf:/etc/apache2/sites-available/000-default.conf
+      - ./apache/.htpasswd:/etc/apache2/.htpasswd
+    depends_on:
+      - php
+
+  php:
+    image: php:8.3-fpm
+    container_name: acl_bypass_php_fpm
+    volumes:
+      - ./src:/var/www/html

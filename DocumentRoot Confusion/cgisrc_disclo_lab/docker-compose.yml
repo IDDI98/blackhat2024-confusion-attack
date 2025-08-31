@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  apache:
+    build: .
+    container_name: cgi_source_disclosure_server
+    ports:
+      - "80:80"
+    volumes:
+      - ./apache/httpd.conf:/usr/local/apache2/conf/extra/vhost.conf
+      - ./cgi-bin:/usr/local/apache2/cgi-bin

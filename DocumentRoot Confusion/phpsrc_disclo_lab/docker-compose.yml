@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  apache:
+    build: .
+    container_name: php_source_disclosure_server
+    ports:
+      - "80:80"
+    volumes:
+      - ./src:/var/www/
+      - ./apache/vhost.conf:/etc/apache2/sites-available/000-default.conf
